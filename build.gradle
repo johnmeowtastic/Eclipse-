@@ -1,0 +1,44 @@
+plugins {
+    // Non-remapping Loom: for Minecraft 26.1 and newer (unobfuscated). For 1.21.11 or older use
+    // 'net.fabricmc.fabric-loom-remap' and add a mappings line.
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    // Fabric's Maven is added by Loom. No other repositories are needed: the mod has no external libraries.
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': inputs.properties.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Pure-Java core self-test (no JUnit, no network): ./gradlew coreTest
+tasks.register('coreTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs the dependency-free self-test for dev.eclipse.core'
+    classpath = sourceSets.main.output + sourceSets.test.output
+    mainClass = 'dev.eclipse.CoreSelfTest'
+}
