@@ -1,14 +1,37 @@
-# Eclipse
+# Eclipse (source code)
 
-Singleplayer and LAN only. Weapon in slot 1.
+Source for Eclipse, a client-side Fabric mod for T5 Svens.
 
-- B: menu
-- F6: start or stop the hunt
-- F10: mark the looked-at mob as your boss
-- J: drop a waypoint
+## Requirements
 
-With the hunt off and Learn Cave on, the mod records the cave, your walking routes and mob spawns. Exports go to `config/eclipse/caves/<world>.json`. A file in that folder is loaded when the world has no saved map. Put it in `src/main/resources/assets/eclipse/caves/` to build it into the jar.
+- JDK 25
+- Internet connection for the first build
 
-Mob names, boss name and chat patterns are in `eclipse/hunt.txt`.
+## Build
 
-Build with `gradle build`.
+1. Unzip and open a terminal in the `eclipse` folder.
+2. Run the build:
+   - Windows: `gradlew.bat build`
+   - macOS / Linux: `./gradlew build`
+3. Find the mod jar in `build/libs/` (not the one ending in `-sources`).
+
+## Install
+
+Put the jar and Fabric API in your `mods` folder. You need Minecraft 26.2 with Fabric Loader 0.19.3 or newer.
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main/java/dev/eclipse/core/` | Pure Java: navigation, analysis and learning |
+| `src/main/java/dev/eclipse/mc/` | Minecraft code: hunting, movement, camera, menu |
+| `src/main/resources/` | Mod metadata and language file |
+| `src/test/` | Core self-test |
+
+## Tests
+
+`./build-core.sh` builds and tests the core without Minecraft (needs JDK 21 or newer).
+
+## License
+
+MIT
