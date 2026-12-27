@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse",
+  "version": "${version}",
+  "name": "Eclipse",
+  "description": "Cave learning, mob hunting and slayer boss fighting for singleplayer and LAN worlds.",
+  "authors": [
+    "Anonymous Sven"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.eclipse.mc.BossLearnerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
